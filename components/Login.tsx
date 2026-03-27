@@ -44,6 +44,14 @@ export default function Login() {
     };
   }, [dispatch]);
 
+  useEffect(() => {
+  if (isAuthenticated) {
+    const urlParams = new URLSearchParams(window.location.search);
+    const redirectTo = urlParams.get('redirect');
+    window.location.href = redirectTo || '/dashboard';
+  }
+}, [isAuthenticated]);
+
   return (
     <div className="flex min-h-screen items-center justify-center bg-gray-50 p-4 md:p-6 lg:p-8">
       <div className="w-full max-w-[520px] md:max-w-[580px] lg:max-w-[640px] rounded-2xl bg-white p-6 md:p-8 lg:p-10 shadow-lg">
